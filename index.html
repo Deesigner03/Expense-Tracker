@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track your daily expenses in Naira. A simple, modern budgeting tool for managing your spending." />
+  <title>NairaTrack — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- ===== HEADER ===== -->
+    <header class="app-header" id="app-header">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">₦</div>
+        <h1 class="logo-text">NairaTrack</h1>
+      </div>
+      <p class="tagline">Your personal expense companion — track every naira you spend.</p>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="app-main">
+      <!-- TOTAL SUMMARY CARD -->
+      <section class="summary-card" id="summary-card" aria-label="Expense Summary">
+        <div class="summary-label">Total Spent</div>
+        <div class="summary-amount" id="total-amount">₦0.00</div>
+        <div class="summary-count" id="expense-count">0 expenses recorded</div>
+        <div class="summary-glow" aria-hidden="true"></div>
+      </section>
+
+      <!-- ADD EXPENSE FORM -->
+      <section class="form-section" id="form-section" aria-label="Add Expense">
+        <h2 class="section-title">Add New Expense</h2>
+        <form id="expense-form" class="expense-form" novalidate>
+          <div class="form-group">
+            <label for="expense-name" class="form-label">Expense Name</label>
+            <input
+              type="text"
+              id="expense-name"
+              class="form-input"
+              placeholder="e.g. Jollof Rice, Transport, Airtime"
+              autocomplete="off"
+              maxlength="60"
+            />
+            <span class="form-error" id="name-error" role="alert"></span>
+          </div>
+          <div class="form-group">
+            <label for="expense-amount" class="form-label">Amount (₦)</label>
+            <input
+              type="number"
+              id="expense-amount"
+              class="form-input"
+              placeholder="e.g. 2500"
+              min="1"
+              step="0.01"
+            />
+            <span class="form-error" id="amount-error" role="alert"></span>
+          </div>
+          <button type="submit" id="add-expense-btn" class="btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Expense
+          </button>
+        </form>
+      </section>
+
+      <!-- EXPENSE LIST -->
+      <section class="list-section" id="list-section" aria-label="Expense List">
+        <div class="list-header">
+          <h2 class="section-title">Recent Expenses</h2>
+          <button id="clear-all-btn" class="btn-clear-all" style="display: none;" aria-label="Clear all expenses">
+            Clear All
+          </button>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 80 80" fill="none">
+              <rect x="10" y="18" width="60" height="44" rx="8" stroke="currentColor" stroke-width="2.5" opacity="0.4"/>
+              <line x1="22" y1="32" x2="58" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.3"/>
+              <line x1="22" y1="40" x2="48" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+              <line x1="22" y1="48" x2="38" y2="48" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.2"/>
+              <circle cx="58" cy="52" r="14" fill="currentColor" opacity="0.08"/>
+              <text x="53" y="57" font-size="16" fill="currentColor" opacity="0.5" font-weight="600">₦</text>
+            </svg>
+          </div>
+          <p class="empty-title">No expenses yet</p>
+          <p class="empty-text">Start tracking your spending by adding your first expense above.</p>
+        </div>
+
+        <!-- Expense Items Container -->
+        <ul class="expense-list" id="expense-list" role="list"></ul>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="app-footer">
+      <p>Built with care for everyday Nigerians managing their money.</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
